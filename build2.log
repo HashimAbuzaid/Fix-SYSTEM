@@ -1,0 +1,5 @@
+
+> vite-react-typescript-starter@0.0.0 build
+> tsc -b && vite build
+
+src/App.tsx(860,9): error TS6133: 'userIsQA' is declared but its value is never read.

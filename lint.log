@@ -1,0 +1,492 @@
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+
+/mnt/data/project_fix/src/App.tsx
+  728:10  error    Error: Cannot access variable before it is declared
+
+`loadInitialSession` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/mnt/data/project_fix/src/App.tsx:728:10
+  726 |
+  727 |   useEffect(() => {
+> 728 |     void loadInitialSession();
+      |          ^^^^^^^^^^^^^^^^^^ `loadInitialSession` accessed before it is declared
+  729 |
+  730 |     const {
+  731 |       data: { subscription },
+
+/mnt/data/project_fix/src/App.tsx:764:3
+  762 |   }, []);
+  763 |
+> 764 |   async function loadInitialSession() {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 765 |     const recoveryActive = isRecoveryLinkActive();
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 766 |
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 795 |     }
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 796 |   }
+      | ^^^^ `loadInitialSession` is declared here
+  797 |
+  798 |   async function loadProfile(userId: string) {
+  799 |     setProfileStatus('loading');                                          react-hooks/immutability
+  750:14  error    Error: Cannot access variable before it is declared
+
+`loadProfile` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/mnt/data/project_fix/src/App.tsx:750:14
+  748 |       if (newSession?.user) {
+  749 |         setRecoveryMode(false);
+> 750 |         void loadProfile(newSession.user.id);
+      |              ^^^^^^^^^^^ `loadProfile` accessed before it is declared
+  751 |       } else {
+  752 |         setProfile(null);
+  753 |         setProfileStatus('idle');
+
+/mnt/data/project_fix/src/App.tsx:798:3
+  796 |   }
+  797 |
+> 798 |   async function loadProfile(userId: string) {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 799 |     setProfileStatus('loading');
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 800 |     setProfileErrorMessage('');
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 829 |     setLoading(false);
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 830 |   }
+      | ^^^^ `loadProfile` is declared here
+  831 |
+  832 |   async function handleLogout() {
+  833 |     await supabase.auth.signOut();  react-hooks/immutability
+  762:6   warning  React Hook useEffect has a missing dependency: 'loadInitialSession'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react-hooks/exhaustive-deps
+
+/mnt/data/project_fix/src/QA/AccountsSupabase.tsx
+  47:10  error  Error: Cannot access variable before it is declared
+
+`loadProfiles` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/mnt/data/project_fix/src/QA/AccountsSupabase.tsx:47:10
+  45 |
+  46 |   useEffect(() => {
+> 47 |     void loadProfiles();
+     |          ^^^^^^^^^^^^ `loadProfiles` accessed before it is declared
+  48 |   }, []);
+  49 |
+  50 |   async function loadProfiles() {
+
+/mnt/data/project_fix/src/QA/AccountsSupabase.tsx:50:3
+  48 |   }, []);
+  49 |
+> 50 |   async function loadProfiles() {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 51 |     setLoading(true);
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 52 |     setErrorMessage('');
+     …
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 66 |     setProfiles((data as ProfileRow[]) || []);
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 67 |   }
+     | ^^^^ `loadProfiles` is declared here
+  68 |
+  69 |   function resetForm() {
+  70 |     setErrorMessage('');  react-hooks/immutability
+
+/mnt/data/project_fix/src/QA/AgentFeedbackSupabase.tsx
+   56:10  error    Error: Cannot access variable before it is declared
+
+`loadFeedbackAndProfiles` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/mnt/data/project_fix/src/QA/AgentFeedbackSupabase.tsx:56:10
+  54 |
+  55 |   useEffect(() => {
+> 56 |     void loadFeedbackAndProfiles();
+     |          ^^^^^^^^^^^^^^^^^^^^^^^ `loadFeedbackAndProfiles` accessed before it is declared
+  57 |   }, []);
+  58 |
+  59 |   useEffect(() => {
+
+/mnt/data/project_fix/src/QA/AgentFeedbackSupabase.tsx:73:3
+   71 |   }, []);
+   72 |
+>  73 |   async function loadFeedbackAndProfiles() {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  74 |     setLoading(true);
+      | ^^^^^^^^^^^^^^^^^^^^^
+>  75 |     setErrorMessage('');
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 102 |     setProfiles((profilesResult.data as AgentProfile[]) || []);
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 103 |   }
+      | ^^^^ `loadFeedbackAndProfiles` is declared here
+  104 |
+  105 |   const visibleAgents = useMemo(() => {
+  106 |     const search = agentSearch.trim().toLowerCase();  react-hooks/immutability
+  160:6   warning  React Hook useMemo has a missing dependency: 'getFeedbackDisplayName'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 react-hooks/exhaustive-deps
+
+/mnt/data/project_fix/src/QA/AgentPortal.tsx
+   223:6   warning  React Hook useEffect has a missing dependency: 'loadAgentData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  1175:60  error    Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+
+/mnt/data/project_fix/src/QA/AuditsListSupabase.tsx
+  231:10  error    Error: Cannot access variable before it is declared
+
+`loadAuditsAndProfiles` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/mnt/data/project_fix/src/QA/AuditsListSupabase.tsx:231:10
+  229 |   const isAdmin = currentProfile?.role === 'admin';
+  230 |   useEffect(() => {
+> 231 |     void loadAuditsAndProfiles();
+      |          ^^^^^^^^^^^^^^^^^^^^^ `loadAuditsAndProfiles` accessed before it is declared
+  232 |   }, []);
+  233 |   useEffect(() => {
+  234 |     function handleOutsideClick(event: MouseEvent) {
+
+/mnt/data/project_fix/src/QA/AuditsListSupabase.tsx:245:3
+  243 |     return () => document.removeEventListener('mousedown', handleOutsideClick);
+  244 |   }, []);
+> 245 |   async function loadAuditsAndProfiles() {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 246 |     setLoading(true);
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 247 |     setErrorMessage('');
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 290 |     setCurrentProfile((currentProfileResult.data as CurrentProfile) || null);
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 291 |   }
+      | ^^^^ `loadAuditsAndProfiles` is declared here
+  292 |   function getMetricsForTeam(team: EditFormState['team']) {
+  293 |     if (team === 'Calls') return callsMetrics;
+  294 |     if (team === 'Tickets') return ticketsMetrics;  react-hooks/immutability
+  502:6   warning  React Hook useMemo has a missing dependency: 'getDisplayName'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      react-hooks/exhaustive-deps
+
+/mnt/data/project_fix/src/QA/Dashboard.tsx
+   372:6   warning  React Hook useEffect has a missing dependency: 'loadDashboardData'. Either include it or remove the dependency array       react-hooks/exhaustive-deps
+   558:6   warning  React Hook useMemo has a missing dependency: 'matchesSelectedRange'. Either include it or remove the dependency array      react-hooks/exhaustive-deps
+   564:6   warning  React Hook useMemo has a missing dependency: 'matchesSelectedRange'. Either include it or remove the dependency array      react-hooks/exhaustive-deps
+   570:6   warning  React Hook useMemo has a missing dependency: 'matchesSelectedRange'. Either include it or remove the dependency array      react-hooks/exhaustive-deps
+   576:6   warning  React Hook useMemo has a missing dependency: 'matchesSelectedRange'. Either include it or remove the dependency array      react-hooks/exhaustive-deps
+   582:6   warning  React Hook useMemo has a missing dependency: 'matchesSelectedRange'. Either include it or remove the dependency array      react-hooks/exhaustive-deps
+   588:6   warning  React Hook useMemo has a missing dependency: 'matchesSelectedRange'. Either include it or remove the dependency array      react-hooks/exhaustive-deps
+   594:6   warning  React Hook useMemo has a missing dependency: 'matchesSelectedRange'. Either include it or remove the dependency array      react-hooks/exhaustive-deps
+   907:6   warning  React Hook useMemo has a missing dependency: 'buildQuantityLeaderboard'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   916:6   warning  React Hook useMemo has a missing dependency: 'buildQuantityLeaderboard'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   920:6   warning  React Hook useMemo has a missing dependency: 'buildQualityLeaderboard'. Either include it or remove the dependency array   react-hooks/exhaustive-deps
+   924:6   warning  React Hook useMemo has a missing dependency: 'buildQualityLeaderboard'. Either include it or remove the dependency array   react-hooks/exhaustive-deps
+   930:6   warning  React Hook useMemo has a missing dependency: 'buildHybridLeaderboard'. Either include it or remove the dependency array    react-hooks/exhaustive-deps
+   936:6   warning  React Hook useMemo has a missing dependency: 'buildHybridLeaderboard'. Either include it or remove the dependency array    react-hooks/exhaustive-deps
+   940:6   warning  React Hook useMemo has a missing dependency: 'buildSalesLeaderboard'. Either include it or remove the dependency array     react-hooks/exhaustive-deps
+  1000:5   warning  React Hook useMemo has a missing dependency: 'buildRankedAuditSummary'. Either include it or remove the dependency array   react-hooks/exhaustive-deps
+  1286:52  error    Unexpected any. Specify a different type                                                                                   @typescript-eslint/no-explicit-any
+  1288:75  error    Unexpected any. Specify a different type                                                                                   @typescript-eslint/no-explicit-any
+
+/mnt/data/project_fix/src/QA/DigitalTrophyCabinet.tsx
+  67:10  error  Error: Cannot access variable before it is declared
+
+`loadCabinetData` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/mnt/data/project_fix/src/QA/DigitalTrophyCabinet.tsx:67:10
+  65 |
+  66 |   useEffect(() => {
+> 67 |     void loadCabinetData();
+     |          ^^^^^^^^^^^^^^^ `loadCabinetData` accessed before it is declared
+  68 |   }, []);
+  69 |
+  70 |   async function loadCabinetData() {
+
+/mnt/data/project_fix/src/QA/DigitalTrophyCabinet.tsx:70:3
+  68 |   }, []);
+  69 |
+> 70 |   async function loadCabinetData() {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 71 |     setLoading(true);
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 72 |     const [auditsResult, feedbackResult, monitoringResult, callsResult, ticketsResult, salesResult] =
+     …
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 88 |     setLoading(false);
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 89 |   }
+     | ^^^^ `loadCabinetData` is declared here
+  90 |
+  91 |   const scopedData = useMemo(() => {
+  92 |     const team = currentUser?.team || null;  react-hooks/immutability
+
+/mnt/data/project_fix/src/QA/MonitoringSupabase.tsx
+  70:10  error  Error: Cannot access variable before it is declared
+
+`loadMonitoringPage` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/mnt/data/project_fix/src/QA/MonitoringSupabase.tsx:70:10
+  68 |
+  69 |   useEffect(() => {
+> 70 |     void loadMonitoringPage();
+     |          ^^^^^^^^^^^^^^^^^^ `loadMonitoringPage` accessed before it is declared
+  71 |   }, []);
+  72 |
+  73 |   useEffect(() => {
+
+/mnt/data/project_fix/src/QA/MonitoringSupabase.tsx:87:3
+   85 |   }, []);
+   86 |
+>  87 |   async function loadMonitoringPage() {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  88 |     setLoading(true);
+      | ^^^^^^^^^^^^^^^^^^^^^
+>  89 |     setErrorMessage('');
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 145 |     setItems((itemsResult.data as MonitoringItem[]) || []);
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 146 |   }
+      | ^^^^ `loadMonitoringPage` is declared here
+  147 |
+  148 |   const selectedAgent =
+  149 |     profiles.find((profile) => profile.id === selectedAgentProfileId) || null;  react-hooks/immutability
+
+/mnt/data/project_fix/src/QA/QaAcademy.tsx
+  93:10  error    Error: Cannot access variable before it is declared
+
+`loadCurrentProfile` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/mnt/data/project_fix/src/QA/QaAcademy.tsx:93:10
+  91 |
+  92 |   useEffect(() => {
+> 93 |     void loadCurrentProfile();
+     |          ^^^^^^^^^^^^^^^^^^ `loadCurrentProfile` accessed before it is declared
+  94 |   }, []);
+  95 |
+  96 |   useEffect(() => {
+
+/mnt/data/project_fix/src/QA/QaAcademy.tsx:101:3
+   99 |   }, [team]);
+  100 |
+> 101 |   async function loadCurrentProfile() {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 102 |     const { data: authData } = await supabase.auth.getUser();
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 103 |     const userId = authData.user?.id;
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 116 |     setCurrentProfile((data as CurrentProfile) || null);
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 117 |   }
+      | ^^^^ `loadCurrentProfile` is declared here
+  118 |
+  119 |   async function loadLessons() {
+  120 |     if (!team) {  react-hooks/immutability
+  98:10  error    Error: Cannot access variable before it is declared
+
+`loadLessons` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/mnt/data/project_fix/src/QA/QaAcademy.tsx:98:10
+   96 |   useEffect(() => {
+   97 |     setLessonTeam(team || 'All');
+>  98 |     void loadLessons();
+      |          ^^^^^^^^^^^ `loadLessons` accessed before it is declared
+   99 |   }, [team]);
+  100 |
+  101 |   async function loadCurrentProfile() {
+
+/mnt/data/project_fix/src/QA/QaAcademy.tsx:119:3
+  117 |   }
+  118 |
+> 119 |   async function loadLessons() {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 120 |     if (!team) {
+      | ^^^^^^^^^^^^^^^^
+> 121 |       setLessons([]);
+      …
+      | ^^^^^^^^^^^^^^^^
+> 143 |     setLoading(false);
+      | ^^^^^^^^^^^^^^^^
+> 144 |   }
+      | ^^^^ `loadLessons` is declared here
+  145 |
+  146 |   async function handleCreateLesson() {
+  147 |     if (!canManageLessons) {                                                                                                                                                                                                               react-hooks/immutability
+  99:6   warning  React Hook useEffect has a missing dependency: 'loadLessons'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               react-hooks/exhaustive-deps
+
+/mnt/data/project_fix/src/QA/RecognitionWall.tsx
+  145:10  error    Error: Cannot access variable before it is declared
+
+`loadRecognitionData` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/mnt/data/project_fix/src/QA/RecognitionWall.tsx:145:10
+  143 |
+  144 |   useEffect(() => {
+> 145 |     void loadRecognitionData();
+      |          ^^^^^^^^^^^^^^^^^^^ `loadRecognitionData` accessed before it is declared
+  146 |   }, []);
+  147 |
+  148 |   async function loadRecognitionData() {
+
+/mnt/data/project_fix/src/QA/RecognitionWall.tsx:148:3
+  146 |   }, []);
+  147 |
+> 148 |   async function loadRecognitionData() {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 149 |     setLoading(true);
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 150 |     const [auditsResult, profilesResult, callsResult, ticketsResult, salesResult] = await Promise.all([
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 163 |     setLoading(false);
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 164 |   }
+      | ^^^^ `loadRecognitionData` is declared here
+  165 |
+  166 |   function getAgentLabel(agentId?: string | null, agentName?: string | null, team?: string | null) {
+  167 |     const key = getAgentKey(agentId, agentName);  react-hooks/immutability
+  420:6   warning  React Hook useMemo has missing dependencies: 'getAgentLabel', 'getQualityLeader', and 'getVolumeLeader'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  react-hooks/exhaustive-deps
+
+/mnt/data/project_fix/src/QA/ReportsSupabase.tsx
+  104:10  error    Error: Cannot access variable before it is declared
+
+`loadReportsData` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/mnt/data/project_fix/src/QA/ReportsSupabase.tsx:104:10
+  102 |
+  103 |   useEffect(() => {
+> 104 |     void loadReportsData();
+      |          ^^^^^^^^^^^^^^^ `loadReportsData` accessed before it is declared
+  105 |   }, []);
+  106 |
+  107 |   useEffect(() => {
+
+/mnt/data/project_fix/src/QA/ReportsSupabase.tsx:121:3
+  119 |   }, []);
+  120 |
+> 121 |   async function loadReportsData() {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 122 |     setLoading(true);
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 123 |
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 172 |     setLoading(false);
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 173 |   }
+      | ^^^^ `loadReportsData` is declared here
+  174 |
+  175 |   function getDisplayName(
+  176 |     agentId?: string | null,  react-hooks/immutability
+  265:6   warning  React Hook useMemo has missing dependencies: 'matchesDate' and 'matchesSelectedAgent'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             react-hooks/exhaustive-deps
+  277:6   warning  React Hook useMemo has missing dependencies: 'matchesDate' and 'matchesSelectedAgent'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             react-hooks/exhaustive-deps
+  289:6   warning  React Hook useMemo has missing dependencies: 'matchesDate' and 'matchesSelectedAgent'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             react-hooks/exhaustive-deps
+  301:6   warning  React Hook useMemo has missing dependencies: 'matchesDate' and 'matchesSelectedAgent'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             react-hooks/exhaustive-deps
+  315:6   warning  React Hook useMemo has missing dependencies: 'matchesDate' and 'matchesSelectedAgent'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             react-hooks/exhaustive-deps
+  335:6   warning  React Hook useMemo has missing dependencies: 'matchesDate' and 'matchesSelectedAgent'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             react-hooks/exhaustive-deps
+
+/mnt/data/project_fix/src/QA/SupervisorPortal.tsx
+  170:10   error    Error: Cannot access variable before it is declared
+
+`loadTeamData` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/mnt/data/project_fix/src/QA/SupervisorPortal.tsx:170:10
+  168 |
+  169 |   useEffect(() => {
+> 170 |     void loadTeamData(false);
+      |          ^^^^^^^^^^^^ `loadTeamData` accessed before it is declared
+  171 |   }, [currentUser.id, currentUser.team]);
+  172 |
+  173 |   useEffect(() => {
+
+/mnt/data/project_fix/src/QA/SupervisorPortal.tsx:187:3
+  185 |   }, []);
+  186 |
+> 187 |   async function loadTeamData(isRefresh: boolean) {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 188 |     if (!currentUser.team) {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 189 |       setErrorMessage('Your supervisor profile is missing a team.');
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 260 |     setRefreshing(false);
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 261 |   }
+      | ^^^^ `loadTeamData` is declared here
+  262 |
+  263 |   function getAgentLabel(agentId?: string | null, agentName?: string | null) {
+  264 |     const matchedProfile = teamAgents.find(  react-hooks/immutability
+  171:6    warning  React Hook useEffect has a missing dependency: 'loadTeamData'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    react-hooks/exhaustive-deps
+  397:6    warning  React Hook useMemo has a missing dependency: 'getAgentLabel'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     react-hooks/exhaustive-deps
+  500:121  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-explicit-any
+  992:64   error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-explicit-any
+
+/mnt/data/project_fix/src/QA/SupervisorRequestsSupabase.tsx
+   92:10  error    Error: Cannot access variable before it is declared
+
+`loadRequestsAndProfiles` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/mnt/data/project_fix/src/QA/SupervisorRequestsSupabase.tsx:92:10
+  90 |     }
+  91 |
+> 92 |     void loadRequestsAndProfiles();
+     |          ^^^^^^^^^^^^^^^^^^^^^^^ `loadRequestsAndProfiles` accessed before it is declared
+  93 |   }, [
+  94 |     currentUser?.id,
+  95 |     currentUser?.role,
+
+/mnt/data/project_fix/src/QA/SupervisorRequestsSupabase.tsx:115:3
+  113 |   }, []);
+  114 |
+> 115 |   async function loadRequestsAndProfiles() {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 116 |     setLoading(true);
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 117 |     setErrorMessage('');
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 180 |     setLoading(false);
+      | ^^^^^^^^^^^^^^^^^^^^^
+> 181 |   }
+      | ^^^^ `loadRequestsAndProfiles` is declared here
+  182 |
+  183 |   async function loadRequestsForProfile(profile: CurrentUser) {
+  184 |     let query = supabase  react-hooks/immutability
+   93:6   warning  React Hook useEffect has missing dependencies: 'currentUser' and 'loadRequestsAndProfiles'. Either include them or remove the dependency array. If 'setCurrentProfile' needs the current value of 'currentUser', you can also switch to useReducer instead of useState and read 'currentUser' in the reducer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 react-hooks/exhaustive-deps
+  289:6   warning  React Hook useMemo has a missing dependency: 'getRequestDisplayName'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react-hooks/exhaustive-deps
+
+/mnt/data/project_fix/src/QA/VoiceOfEmployeeSupabase.tsx
+  43:10  error  Error: Cannot access variable before it is declared
+
+`loadVoiceItems` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/mnt/data/project_fix/src/QA/VoiceOfEmployeeSupabase.tsx:43:10
+  41 |
+  42 |   useEffect(() => {
+> 43 |     void loadVoiceItems();
+     |          ^^^^^^^^^^^^^^ `loadVoiceItems` accessed before it is declared
+  44 |   }, []);
+  45 |
+  46 |   async function loadVoiceItems() {
+
+/mnt/data/project_fix/src/QA/VoiceOfEmployeeSupabase.tsx:46:3
+  44 |   }, []);
+  45 |
+> 46 |   async function loadVoiceItems() {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 47 |     setLoading(true);
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 48 |     setErrorMessage('');
+     …
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 62 |     setLoading(false);
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 63 |   }
+     | ^^^^ `loadVoiceItems` is declared here
+  64 |
+  65 |   async function handleSubmit() {
+  66 |     setErrorMessage('');  react-hooks/immutability
+
+✖ 51 problems (19 errors, 32 warnings)
+
